@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaCheckCircle, FaPaperPlane } from "react-icons/fa";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { FaCheckCircle, FaPaperPlane, FaSnowflake } from "react-icons/fa";
 import {
   quoteRequestSchema,
   type QuoteRequestData,
   serviceOptions,
-  propertySizeOptions,
-  budgetRangeOptions,
+  propertyTypeOptions,
+  urgencyOptions,
   contactMethodOptions,
 } from "@/lib/schemas/forms";
 
@@ -69,8 +69,8 @@ export default function QuoteRequestForm() {
     }
   };
 
-  // Animation variants (same as ContactForm)
-  const containerVariants = {
+  // Animation variants with proper typing
+  const containerVariants: Variants = {
     form: {
       scale: 1,
       rotate: 0,
@@ -81,7 +81,7 @@ export default function QuoteRequestForm() {
       scale: 0.9,
       rotate: -2,
       borderRadius: "0.5rem",
-      transition: { duration: 0.6, ease: "easeInOut" },
+      transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
     },
     sealed: {
       scale: 0.85,
@@ -93,24 +93,24 @@ export default function QuoteRequestForm() {
       rotate: 15,
       scale: 0.6,
       opacity: 0,
-      transition: { duration: 1, ease: "easeIn" },
+      transition: { duration: 1, ease: [0.4, 0, 1, 1] },
     },
     sent: {
       opacity: 0,
     },
   };
 
-  const envelopeFlapVariants = {
+  const envelopeFlapVariants: Variants = {
     form: { scaleY: 0, originY: 0 },
     morphing: { scaleY: 0, originY: 0 },
     sealed: {
       scaleY: 1,
       originY: 0,
-      transition: { duration: 0.4, ease: "easeOut" },
+      transition: { duration: 0.4, ease: [0, 0, 0.2, 1] },
     },
   };
 
-  const stampVariants = {
+  const stampVariants: Variants = {
     form: { scale: 0, opacity: 0 },
     morphing: { scale: 0, opacity: 0 },
     sealed: {
@@ -136,7 +136,7 @@ export default function QuoteRequestForm() {
               animate={{ scale: 1 }}
               transition={{ type: "spring", delay: 0.2 }}
             >
-              <FaCheckCircle className="text-7xl text-emerald-600 mx-auto mb-6" />
+              <FaCheckCircle className="text-7xl text-sky-600 mx-auto mb-6" />
             </motion.div>
             <h3 className="text-3xl font-bold text-gray-900 mb-3">
               Quote Request Received!
@@ -145,7 +145,7 @@ export default function QuoteRequestForm() {
               We're preparing your custom quote.
             </p>
             <p className="text-gray-500">
-              Expect a detailed response within 24 hours.
+              For emergencies, call us directly at (804) 555-1234
             </p>
           </motion.div>
         ) : (
@@ -160,7 +160,7 @@ export default function QuoteRequestForm() {
             {animationState !== "form" && (
               <motion.div
                 variants={envelopeFlapVariants}
-                className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-emerald-700 to-emerald-600 z-20"
+                className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-sky-700 to-sky-600 z-20"
                 style={{
                   clipPath: "polygon(0 0, 50% 100%, 100% 0)",
                 }}
@@ -190,8 +190,8 @@ export default function QuoteRequestForm() {
               {/* Envelope styling overlays */}
               {animationState !== "form" && (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-50 to-white pointer-events-none" />
-                  <div className="absolute inset-x-0 top-1/2 h-px bg-emerald-200 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-white pointer-events-none" />
+                  <div className="absolute inset-x-0 top-1/2 h-px bg-sky-200 pointer-events-none" />
                 </>
               )}
 
@@ -200,12 +200,16 @@ export default function QuoteRequestForm() {
                 className="space-y-6 relative z-10"
               >
                 <div className="text-center mb-8">
+                  <div className="inline-flex items-center gap-2 text-sky-600 mb-2">
+                    <FaSnowflake />
+                    <span className="font-semibold">FREE QUOTE</span>
+                    <FaSnowflake />
+                  </div>
                   <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                    Request Your Free Quote
+                    Request Your Snow Removal Quote
                   </h2>
                   <p className="text-gray-600">
-                    Provide some details about your project and we'll prepare a
-                    custom quote
+                    Tell us about your property and we'll prepare a custom quote
                   </p>
                 </div>
 
@@ -224,7 +228,7 @@ export default function QuoteRequestForm() {
                       type="text"
                       id="name"
                       disabled={animationState !== "form"}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                       placeholder="John Smith"
                     />
                     {errors.name && (
@@ -247,7 +251,7 @@ export default function QuoteRequestForm() {
                       type="email"
                       id="email"
                       disabled={animationState !== "form"}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                       placeholder="john@example.com"
                     />
                     {errors.email && (
@@ -270,8 +274,8 @@ export default function QuoteRequestForm() {
                       type="tel"
                       id="phone"
                       disabled={animationState !== "form"}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
-                      placeholder="(123) 456-7890"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
+                      placeholder="(804) 555-1234"
                     />
                     {errors.phone && (
                       <p className="mt-1 text-sm text-red-600">
@@ -292,7 +296,7 @@ export default function QuoteRequestForm() {
                       {...register("preferredContact")}
                       id="preferredContact"
                       disabled={animationState !== "form"}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                     >
                       <option value="">Select method...</option>
                       {contactMethodOptions.map((option) => (
@@ -329,7 +333,7 @@ export default function QuoteRequestForm() {
                         type="text"
                         id="propertyAddress"
                         disabled={animationState !== "form"}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                         placeholder="123 Main St, Richmond, VA 23220"
                       />
                       {errors.propertyAddress && (
@@ -339,55 +343,60 @@ export default function QuoteRequestForm() {
                       )}
                     </div>
 
-                    {/* Property Size */}
+                    {/* Property Type */}
                     <div>
                       <label
-                        htmlFor="propertySize"
+                        htmlFor="propertyType"
                         className="block text-sm font-semibold text-gray-700 mb-2"
                       >
-                        Property Size *
+                        Property Type *
                       </label>
                       <select
-                        {...register("propertySize")}
-                        id="propertySize"
+                        {...register("propertyType")}
+                        id="propertyType"
                         disabled={animationState !== "form"}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                       >
-                        <option value="">Select size...</option>
-                        {propertySizeOptions.map((option) => (
+                        <option value="">Select type...</option>
+                        {propertyTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
                       </select>
-                      {errors.propertySize && (
+                      {errors.propertyType && (
                         <p className="mt-1 text-sm text-red-600">
-                          {errors.propertySize.message}
+                          {errors.propertyType.message}
                         </p>
                       )}
                     </div>
 
-                    {/* Budget Range */}
+                    {/* Urgency */}
                     <div>
                       <label
-                        htmlFor="budgetRange"
+                        htmlFor="urgency"
                         className="block text-sm font-semibold text-gray-700 mb-2"
                       >
-                        Budget Range (Optional)
+                        Urgency Level *
                       </label>
                       <select
-                        {...register("budgetRange")}
-                        id="budgetRange"
+                        {...register("urgency")}
+                        id="urgency"
                         disabled={animationState !== "form"}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100"
                       >
-                        <option value="">Select range...</option>
-                        {budgetRangeOptions.map((option) => (
+                        <option value="">Select urgency...</option>
+                        {urgencyOptions.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}
                           </option>
                         ))}
                       </select>
+                      {errors.urgency && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.urgency.message}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -403,14 +412,14 @@ export default function QuoteRequestForm() {
                       .map((option) => (
                         <label
                           key={option.value}
-                          className="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg cursor-pointer hover:bg-emerald-50 transition-colors border border-gray-200"
+                          className="flex items-center space-x-3 bg-slate-50 p-3 rounded-lg cursor-pointer hover:bg-sky-50 transition-colors border border-slate-200"
                         >
                           <input
                             {...register("services")}
                             type="checkbox"
                             value={option.value}
                             disabled={animationState !== "form"}
-                            className="w-5 h-5 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500"
+                            className="w-5 h-5 text-sky-600 border-gray-300 rounded focus:ring-sky-500"
                           />
                           <span className="text-sm text-gray-700">
                             {option.label}
@@ -425,38 +434,21 @@ export default function QuoteRequestForm() {
                   )}
                 </div>
 
-                {/* Consultation Date */}
-                <div>
-                  <label
-                    htmlFor="consultationDate"
-                    className="block text-sm font-semibold text-gray-700 mb-2"
-                  >
-                    Preferred Consultation Date (Optional)
-                  </label>
-                  <input
-                    {...register("consultationDate")}
-                    type="date"
-                    id="consultationDate"
-                    disabled={animationState !== "form"}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100"
-                  />
-                </div>
-
                 {/* Message */}
                 <div>
                   <label
                     htmlFor="message"
                     className="block text-sm font-semibold text-gray-700 mb-2"
                   >
-                    Project Details *
+                    Additional Details *
                   </label>
                   <textarea
                     {...register("message")}
                     id="message"
                     rows={5}
                     disabled={animationState !== "form"}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors disabled:bg-gray-100 resize-none"
-                    placeholder="Tell us about your project goals, timeline, any specific requirements..."
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:bg-gray-100 resize-none"
+                    placeholder="Tell us about your property (driveway size, parking lot spaces, sidewalk length, special requirements...)"
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-600">
@@ -469,7 +461,7 @@ export default function QuoteRequestForm() {
                 <motion.button
                   type="submit"
                   disabled={isSubmitting || animationState !== "form"}
-                  className="w-full bg-emerald-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-emerald-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors shadow-lg hover:shadow-xl"
+                  className="w-full bg-red-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-red-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors shadow-lg hover:shadow-xl"
                   whileHover={{ scale: animationState === "form" ? 1.02 : 1 }}
                   whileTap={{ scale: animationState === "form" ? 0.98 : 1 }}
                 >
@@ -477,7 +469,7 @@ export default function QuoteRequestForm() {
                 </motion.button>
 
                 <p className="text-center text-sm text-gray-500">
-                  No obligation • Free consultation • 24-hour response
+                  No obligation • Free estimates • Fast response
                 </p>
               </form>
             </motion.div>

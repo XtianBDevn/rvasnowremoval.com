@@ -45,26 +45,16 @@ export const quoteRequestSchema = z.object({
     .string()
     .min(5, "Please enter a valid address")
     .max(200, "Address must be less than 200 characters"),
-  propertySize: z.enum(
-    ["small", "medium", "large", "xl"],
-    {
-      errorMap: () => ({ message: "Please select a property size" }),
-    }
+  propertyType: z.enum(
+    ["residential", "commercial", "hoa", "industrial"],
+    { message: "Please select a property type" }
   ),
   preferredContact: z.enum(["phone", "email", "either"], {
-    errorMap: () => ({ message: "Please select a preferred contact method" }),
+    message: "Please select a preferred contact method",
   }),
-  consultationDate: z.string().optional(),
-  budgetRange: z
-    .enum([
-      "under-5k",
-      "5k-10k",
-      "10k-25k",
-      "25k-50k",
-      "50k-plus",
-      "not-sure",
-    ])
-    .optional(),
+  urgency: z.enum(["emergency", "scheduled", "seasonal-contract"], {
+    message: "Please select urgency level",
+  }),
   message: z
     .string()
     .min(10, "Message must be at least 10 characters")
@@ -75,31 +65,28 @@ export type QuoteRequestData = z.infer<typeof quoteRequestSchema>;
 
 // Service options for dropdowns
 export const serviceOptions = [
-  { value: "landscape-design", label: "Landscape Design" },
-  { value: "lawn-maintenance", label: "Lawn Maintenance" },
-  { value: "hardscaping", label: "Hardscaping" },
-  { value: "irrigation", label: "Irrigation Systems" },
-  { value: "tree-shrub-care", label: "Tree & Shrub Care" },
-  { value: "seasonal-cleanup", label: "Seasonal Cleanup" },
+  { value: "emergency-snow-plowing", label: "Emergency Snow Plowing" },
+  { value: "commercial-snow-removal", label: "Commercial Snow Removal" },
+  { value: "residential-snow-removal", label: "Residential Snow Removal" },
+  { value: "de-icing-salting", label: "De-Icing & Salting" },
+  { value: "sidewalk-clearing", label: "Sidewalk & Walkway Clearing" },
+  { value: "seasonal-contracts", label: "Seasonal Contract" },
   { value: "other", label: "Other / Not Sure" },
 ];
 
-// Property size options
-export const propertySizeOptions = [
-  { value: "small", label: "Small (< 0.25 acres)" },
-  { value: "medium", label: "Medium (0.25 - 0.5 acres)" },
-  { value: "large", label: "Large (0.5 - 1 acre)" },
-  { value: "xl", label: "Extra Large (> 1 acre)" },
+// Property type options (replaces property size)
+export const propertyTypeOptions = [
+  { value: "residential", label: "Residential (Home/Driveway)" },
+  { value: "commercial", label: "Commercial (Business/Parking Lot)" },
+  { value: "hoa", label: "HOA / Multi-Family" },
+  { value: "industrial", label: "Industrial / Warehouse" },
 ];
 
-// Budget range options
-export const budgetRangeOptions = [
-  { value: "under-5k", label: "Under $5,000" },
-  { value: "5k-10k", label: "$5,000 - $10,000" },
-  { value: "10k-25k", label: "$10,000 - $25,000" },
-  { value: "25k-50k", label: "$25,000 - $50,000" },
-  { value: "50k-plus", label: "$50,000+" },
-  { value: "not-sure", label: "Not Sure Yet" },
+// Urgency options (replaces budget range)
+export const urgencyOptions = [
+  { value: "emergency", label: "Emergency - Need Service NOW" },
+  { value: "scheduled", label: "Scheduled - Before Next Storm" },
+  { value: "seasonal-contract", label: "Seasonal Contract Inquiry" },
 ];
 
 // Contact method options
