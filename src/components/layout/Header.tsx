@@ -23,12 +23,12 @@ export default function Header() {
       <div className="bg-red-600 text-white py-2">
         <div className="container mx-auto px-4 flex justify-center items-center gap-4 text-sm font-semibold">
           <FaSnowflake className="animate-pulse" />
-          <span>24/7 EMERGENCY SNOW REMOVAL - CALL NOW!</span>
+          <span>24/7 EMERGENCY SNOW REMOVAL - CALL JOHN NOW!</span>
           <a
-            href="tel:+18045551234"
+            href="tel:+18042183105"
             className="bg-white text-red-600 px-3 py-1 rounded font-bold hover:bg-red-50 transition-colors"
           >
-            (804) 555-1234
+            804.218-3105
           </a>
         </div>
       </div>
@@ -37,18 +37,18 @@ export default function Header() {
       <div className="bg-slate-800 text-white py-2">
         <div className="container mx-auto px-4 flex justify-end items-center gap-6 text-sm">
           <a
-            href="tel:+18045551234"
+            href="tel:+18042183105"
             className="flex items-center gap-2 hover:text-sky-300 transition-colors"
           >
             <FaPhone className="text-xs" />
-            <span>(804) 555-1234</span>
+            <span>804.218-3105</span>
           </a>
           <a
-            href="mailto:info@rvasnowremoval.com"
+            href="mailto:albusjohn23@gmail.com"
             className="flex items-center gap-2 hover:text-sky-300 transition-colors"
           >
             <FaEnvelope className="text-xs" />
-            <span>info@rvasnowremoval.com</span>
+            <span>albusjohn23@gmail.com</span>
           </a>
         </div>
       </div>

@@ -10,25 +10,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Albus Landscape Artisans | Professional Landscaping Services",
+  title: "RVA Snow Removal | 24/7 Emergency Snow Plowing Richmond VA",
   description:
-    "Transform your outdoor space with Albus Landscape Artisans. Professional landscape design, maintenance, hardscaping, and irrigation services.",
+    "Richmond VA's trusted snow removal service. 24/7 emergency plowing, commercial & residential snow removal, de-icing, and seasonal contracts.",
   keywords: [
-    "landscaping",
-    "landscape design",
-    "lawn maintenance",
-    "hardscaping",
-    "irrigation",
-    "outdoor living",
+    "snow removal",
+    "snow plowing",
+    "Richmond VA",
+    "emergency snow removal",
+    "commercial snow removal",
+    "de-icing",
   ],
-  authors: [{ name: "Albus Landscape Artisans" }],
+  authors: [{ name: "RVA Snow Removal" }],
   openGraph: {
-    title: "Albus Landscape Artisans | Professional Landscaping Services",
+    title: "RVA Snow Removal | 24/7 Emergency Snow Plowing Richmond VA",
     description:
-      "Transform your outdoor space with professional landscaping services",
+      "Richmond VA's trusted 24/7 emergency snow removal and plowing service",
     type: "website",
     locale: "en_US",
-    siteName: "Albus Landscape Artisans",
+    siteName: "RVA Snow Removal",
   },
 };
 

@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     // Example using Resend, SendGrid, or Nodemailer:
     /*
     await sendEmail({
-      to: process.env.CONTACT_EMAIL || 'info@albuslandscape.com',
+      to: process.env.CONTACT_EMAIL || 'albusjohn23@gmail.com',
       subject: `New Contact Form Submission - ${data.service}`,
       html: `
         <h2>New Contact Form Submission</h2>

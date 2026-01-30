@@ -84,10 +84,10 @@ export default function ServicesOverview() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:+18045551234"
+              href="tel:+18042183105"
               className="inline-flex items-center justify-center bg-white text-red-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-red-50 transition-all"
             >
-              Call (804) 555-1234
+              Call 804.218-3105
             </a>
             <Link
               href="/quote"

@@ -113,11 +113,11 @@ export default function Hero() {
               <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
-              href="tel:+18045551234"
+              href="tel:+18042183105"
               className="inline-flex items-center justify-center bg-white text-slate-800 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-sky-50 transition-all border-2 border-white hover:border-sky-200"
             >
               <FaPhone className="mr-2" />
-              (804) 555-1234
+              804.218-3105
             </a>
           </motion.div>
 

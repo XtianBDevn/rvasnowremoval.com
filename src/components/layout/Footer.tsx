@@ -52,10 +52,10 @@ export default function Footer() {
             <span className="font-bold text-lg">Snow Emergency? We&apos;re Ready 24/7</span>
           </div>
           <a
-            href="tel:+18045551234"
+            href="tel:+18042183105"
             className="bg-white text-red-600 px-6 py-2 rounded-lg font-bold hover:bg-red-50 transition-colors"
           >
-            Call (804) 555-1234
+            Call 804.218-3105
           </a>
         </div>
       </div>
@@ -134,19 +134,19 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <FaPhone className="text-sky-400 flex-shrink-0" />
                 <a
-                  href="tel:+18045551234"
+                  href="tel:+18042183105"
                   className="hover:text-sky-400 transition-colors"
                 >
-                  (804) 555-1234
+                  804.218-3105
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FaEnvelope className="text-sky-400 flex-shrink-0" />
                 <a
-                  href="mailto:info@rvasnowremoval.com"
+                  href="mailto:albusjohn23@gmail.com"
                   className="hover:text-sky-400 transition-colors"
                 >
-                  info@rvasnowremoval.com
+                  albusjohn23@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">

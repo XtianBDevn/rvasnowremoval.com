@@ -124,11 +124,11 @@ export default function ServicePage({ params }: ServicePageProps) {
                 <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+1234567890"
+                href="tel:+18042183105"
                 className="inline-flex items-center justify-center bg-emerald-700 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-emerald-600 transition-all border-2 border-emerald-600"
               >
                 <FaPhone className="mr-2" />
-                Call Now
+                Call 804.218-3105
               </a>
             </div>
           </div>

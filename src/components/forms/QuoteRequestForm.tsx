@@ -20,6 +20,7 @@ export default function QuoteRequestForm() {
   const [animationState, setAnimationState] =
     useState<AnimationState>("form");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -32,6 +33,7 @@ export default function QuoteRequestForm() {
 
   const onSubmit = async (data: QuoteRequestData) => {
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
       // Call API
@@ -65,7 +67,7 @@ export default function QuoteRequestForm() {
       console.error("Error sending quote request:", error);
       setIsSubmitting(false);
       setAnimationState("form");
-      alert("Failed to send quote request. Please try again.");
+      setSubmitError("Failed to send quote request. Please try again or call us at (804) 218-3105.");
     }
   };
 
@@ -145,7 +147,7 @@ export default function QuoteRequestForm() {
               We're preparing your custom quote.
             </p>
             <p className="text-gray-500">
-              For emergencies, call us directly at (804) 555-1234
+              For emergencies, call us directly at (804) 218-3105
             </p>
           </motion.div>
         ) : (
@@ -407,9 +409,7 @@ export default function QuoteRequestForm() {
                     Services Needed * (Select all that apply)
                   </label>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {serviceOptions
-                      .filter((opt) => opt.value !== "other")
-                      .map((option) => (
+                    {serviceOptions.map((option) => (
                         <label
                           key={option.value}
                           className="flex items-center space-x-3 bg-slate-50 p-3 rounded-lg cursor-pointer hover:bg-sky-50 transition-colors border border-slate-200"
@@ -456,6 +456,13 @@ export default function QuoteRequestForm() {
                     </p>
                   )}
                 </div>
+
+                {/* Error Message */}
+                {submitError && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                    {submitError}
+                  </div>
+                )}
 
                 {/* Submit Button */}
                 <motion.button

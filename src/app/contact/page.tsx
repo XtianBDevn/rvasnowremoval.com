@@ -11,9 +11,9 @@ import {
 import ContactForm from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Albus Landscape Artisans",
+  title: "Contact Us | RVA Snow Removal",
   description:
-    "Get in touch with Albus Landscape Artisans. Call us at (123) 456-7890 or fill out our contact form. We respond to all inquiries within 24 hours.",
+    "Get in touch with John Albus at RVA Snow Removal. Call 804.218-3105 or email albusjohn23@gmail.com. We respond to all inquiries within 24 hours.",
   keywords: [
     "contact landscaper",
     "Richmond VA landscaping",
@@ -53,34 +53,34 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {/* Phone */}
             <a
-              href="tel:+11234567890"
+              href="tel:+18042183105"
               className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
             >
               <div className="bg-emerald-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
                 <FaPhone className="text-2xl text-emerald-600 group-hover:text-white transition-colors" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">
-                Call Us
+                Call John
               </h3>
               <p className="text-emerald-600 font-semibold">
-                (123) 456-7890
+                804.218-3105
               </p>
               <p className="text-sm text-gray-500 mt-1">Mon-Fri 8AM-6PM</p>
             </a>
 
             {/* Email */}
             <a
-              href="mailto:info@albuslandscape.com"
+              href="mailto:albusjohn23@gmail.com"
               className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
             >
               <div className="bg-emerald-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
                 <FaEnvelope className="text-2xl text-emerald-600 group-hover:text-white transition-colors" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">
-                Email Us
+                Email John
               </h3>
               <p className="text-emerald-600 font-semibold text-sm">
-                info@albuslandscape.com
+                albusjohn23@gmail.com
               </p>
               <p className="text-sm text-gray-500 mt-1">24hr response</p>
             </a>

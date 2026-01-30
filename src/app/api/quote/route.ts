@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     // Example using Resend, SendGrid, or Nodemailer:
     /*
     await sendEmail({
-      to: process.env.CONTACT_EMAIL || 'info@albuslandscape.com',
+      to: process.env.CONTACT_EMAIL || 'albusjohn23@gmail.com',
       subject: `New Quote Request - ${data.name}`,
       html: `
         <h2>New Quote Request</h2>
@@ -40,16 +40,13 @@ export async function POST(request: NextRequest) {
 
         <h3>Property Details</h3>
         <p><strong>Address:</strong> ${data.propertyAddress}</p>
-        <p><strong>Size:</strong> ${data.propertySize}</p>
-        ${data.budgetRange ? `<p><strong>Budget Range:</strong> ${data.budgetRange}</p>` : ''}
+        <p><strong>Property Type:</strong> ${data.propertyType}</p>
+        <p><strong>Urgency:</strong> ${data.urgency}</p>
 
         <h3>Services Requested</h3>
         <p>${servicesFormatted}</p>
 
-        ${data.consultationDate ? `<h3>Preferred Consultation Date</h3>
-        <p>${data.consultationDate}</p>` : ''}
-
-        <h3>Project Details</h3>
+        <h3>Additional Details</h3>
         <p>${data.message}</p>
       `,
     });
@@ -59,7 +56,7 @@ export async function POST(request: NextRequest) {
     /*
     await sendEmail({
       to: data.email,
-      subject: 'Quote Request Received - Albus Landscape Artisans',
+      subject: 'Quote Request Received - RVA Snow Removal',
       html: `
         <h2>Thank You for Your Quote Request!</h2>
         <p>Hi ${data.name},</p>
@@ -69,19 +66,8 @@ export async function POST(request: NextRequest) {
         </ul>
         <p>Our team is preparing a detailed quote based on your requirements.
         We'll contact you within 24 hours via ${data.preferredContact}.</p>
-        <p>Best regards,<br/>Albus Landscape Artisans Team</p>
+        <p>Best regards,<br/>RVA Snow Removal Team</p>
       `,
-    });
-    */
-
-    // TODO: Store in database (optional)
-    /*
-    await db.quoteRequests.create({
-      data: {
-        ...data,
-        submittedAt: new Date(),
-        status: 'pending',
-      },
     });
     */
 
@@ -110,16 +96,3 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Handle OPTIONS for CORS if needed
-export async function OPTIONS() {
-  return NextResponse.json(
-    {},
-    {
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-    }
-  );
-}
